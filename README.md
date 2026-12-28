@@ -4,7 +4,7 @@
 
 Two of us were in Iceland on March 1, 2017, and the sky put on a show. Almost ten years later the northern lights came up on a screen saver, and we wondered if a map could take us back. This is that map: a live 3D night you can stand in, look around, slide through hour by hour, and listen to.
 
-![Two people hand in hand in the snow under green and pink northern lights](og-1.jpg)
+![The Night the Sky Moved: two people hand in hand in the snow under the northern lights](og-2.jpg)
 
 ## What was measured that night
 

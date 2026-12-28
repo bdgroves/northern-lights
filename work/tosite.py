@@ -3,19 +3,19 @@ import hashlib,re,shutil,sys
 from pathlib import Path
 A,B=Path('/home/claude/ice/site'),Path(sys.argv[1]); URL='https://brooksgroves.com/northern-lights/'
 for f in A.iterdir(): shutil.copy(f,B/f.name)
-shutil.copy('/home/claude/ice/og-1.jpg',B/'og-1.jpg'); s=(B/'index.html').read_text(encoding='utf-8'); d=re.search(r'<meta name="description" content="([^"]+)">',s).group(1)
+shutil.copy('/home/claude/ice/og-2.jpg',B/'og-2.jpg'); s=(B/'index.html').read_text(encoding='utf-8'); d=re.search(r'<meta name="description" content="([^"]+)">',s).group(1)
 og=f'''<link rel="canonical" href="{URL}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brooks Groves">
 <meta property="og:title" content="The Night the Sky Moved: Iceland, March 1, 2017">
 <meta property="og:description" content="{d}">
 <meta property="og:url" content="{URL}">
-<meta property="og:image" content="{URL}og-1.jpg">
+<meta property="og:image" content="{URL}og-2.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Two people hand in hand in the snow, looking up at green and pink northern lights, with town lights glowing orange behind a hill">
+<meta property="og:image:alt" content="Two people hand in hand in the snow under green, violet and red northern lights whose pink edge is drawn like a needle trace">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{URL}og-1.jpg">
+<meta name="twitter:image" content="{URL}og-2.jpg">
 '''
 a='<meta name="theme-color"'; assert s.count(a)==1; s=s.replace(a,og+a); js=(B/'app.js').read_text(encoding='utf-8'); v=hashlib.sha1(b''.join(f.read_bytes() for f in sorted(A.iterdir()) if f.name!='index.html')).hexdigest()[:8]
 # every file carries the version, so nobody mixes an old picture with a new page
