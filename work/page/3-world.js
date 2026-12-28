@@ -1,0 +1,48 @@
+/* ---------- data and scene ---------- */
+let D,P={},T_={},FBO={},stop=null,STOP={},loading={};
+const PH=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<820;
+const HALF=[292,225],KPOL=Math.log(170000/4+1);
+const MN=[Math.sin(-25*D2),Math.cos(-25*D2)],MD=[Math.sin(-13.4*D2),Math.cos(-13.4*D2)];   // toward the auroral oval's pole; and along the compass needle
+const LRV=(()=>{const g=llG(64.18,-21.70);return[g[0],g[1]]})();
+function buffers(){VA0=gl.createVertexArray();
+ const mk=(arr,idx,attrs,stride)=>{const va=gl.createVertexArray();gl.bindVertexArray(va);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);for(const [i,n,o] of attrs){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride*4,o*4)}if(idx){const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW)}gl.bindVertexArray(null);return va};
+ // rings around the viewer, in 16 slices so only what is in view is drawn
+ const lo=lv<4,NA=lo?768:1152,NR=lo?320:460,v=new Float32Array((NA+1)*NR*2);let k=0;for(let j=0;j<NR;j++)for(let i=0;i<=NA;i++){v[k++]=i/NA;v[k++]=(j+.5)/NR}
+ const SL=16,per=NA/SL,ix=new Uint32Array(NA*(NR-1)*6);k=0;for(let s=0;s<SL;s++)for(let j=0;j<NR-1;j++)for(let i=s*per;i<(s+1)*per;i++){const a=j*(NA+1)+i;ix[k++]=a;ix[k++]=a+1;ix[k++]=a+NA+1;ix[k++]=a+1;ix[k++]=a+NA+2;ix[k++]=a+NA+1}
+ T_.gnd=mk(v,ix,[[0,2,0]],2);T_.gn=per*(NR-1)*6;T_.sl=SL;
+ const W=PH?460:760,H=Math.round(W*HALF[1]/HALF[0]),m=new Float32Array(W*H*2),mi=new Uint32Array((W-1)*(H-1)*6);k=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++){m[k++]=i/(W-1)*2-1;m[k++]=1-j/(H-1)*2}k=0;for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=j*W+i;mi[k++]=a;mi[k++]=a+W;mi[k++]=a+1;mi[k++]=a+1;mi[k++]=a+W;mi[k++]=a+W+1}
+ T_.map=mk(m,mi,[[0,2,0]],2);T_.mapn=mi.length;
+ const c=[];for(const f of [[0,1,2],[1,2,0],[2,0,1]])for(const s of [-1,1]){const q=(a,b)=>{const p=[0,0,0];p[f[0]]=s;p[f[1]]=a;p[f[2]]=b;return p};c.push(...q(-1,-1),...q(1,-1),...q(1,1),...q(-1,-1),...q(1,1),...q(-1,1))}T_.box=mk(new Float32Array(c),null,[[0,3,0]],3);T_.boxn=36;T_.mk=mk}
+/* how much each machine can draw: pixels (millions), share of them for the lights, steps through the air, size of the footprint, how many frames one footprint takes, smoothing */
+const LV=[[.42,.40,20,640,6,0],[.62,.40,24,768,5,0],[.90,.40,28,896,4,2],[1.2,.42,33,1024,3,2],[1.6,.45,40,1152,2,4],[2.1,.47,48,1408,2,4],[2.8,.50,58,1536,1,4]];
+let FT=0,strips=1,msaa=4,capMP=2,lv=(()=>{if(!gl)return 3;const x=gl.getExtension('WEBGL_debug_renderer_info'),r=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):'';return PH?3:/swiftshader|llvmpipe|basic render/i.test(r)?1:/intel/i.test(r)&&!/arc/i.test(r)?2:/nvidia|geforce|radeon rx|apple m/i.test(r)?5:4})();
+function setLevel(n){lv=clamp(n,0,LV.length-1);const L=LV[lv];capMP=L[0];qA=L[1];stepsA=L[2];strips=L[4];msaa=L[5];if(FT!==L[3]){FT=L[3];kill(FBO.foot);kill(FBO.back);FBO.foot=tex(FT,FT,{mip:1});FBO.back=tex(FT,FT,{mip:1});T_.fc=null;T_.cy=null}sizeUp(1)}
+async function boot(progress){D=await(await fetch(BASE+'data.json'+V)).json();P.foot=prog(VS,FS_FOOT,'foot');P.aur=prog(VS,FS_AUR,'aur');P.pano=prog(VS,FS_PANO,'pano');P.sky=prog(VS,FS_SKY,'sky');P.star=prog(VS_STAR,FS_STAR,'star');P.line=prog(VS_LINE,FS_LINE,'line');P.body=prog(VS_BODY,FS_BODY,'body');P.gnd=prog(VS_GND,FS_GND,'gnd');P.nrm=prog(VS,FS_NRM,'nrm');P.map=prog(VS_MAP,FS_MAP,'map');P.us=prog(VS_US,FS_US,'us');P.lamp=prog(VS_LAMP,FS_LAMP,'lamp');P.blur=prog(VS,FS_BLUR,'blur');P.end=prog(VS,FS_END,'end');buffers();progress(.15);
+ const st=fetch(BASE+'stars.bin'+V).then(r=>r.arrayBuffer()).then(b=>{const a=new Int16Array(b),n=a.length/5,f=new Float32Array(n*5);for(let i=0;i<n;i++){f[i*5]=a[i*5]/32767;f[i*5+1]=a[i*5+1]/32767;f[i*5+2]=a[i*5+2]/32767;f[i*5+3]=a[i*5+3]/1000;f[i*5+4]=a[i*5+4]/1000}T_.star=T_.mk(f,null,[[0,3,0],[1,2,3]],5);T_.starn=n});
+ let done=0;const L=[['mw','milkyway.jpg',{rep:1}],['mapc','map.jpg',{mip:1}],['maph','map-h.png',{near:1}],['nm','map-n.jpg',{mip:1}],['li','lights.jpg',{mip:1}],['uv','uv.png'],['uv4','uv4.png'],['dnb','aurora-0406.jpg'],['raw','night-0406.jpg']];
+ await Promise.all([st,...L.map(async([k,u,o])=>{T_[k]=(await img(u,o)).t;progress(.15+.45*(++done/L.length))})]);
+ {const q=[],e=([a,d])=>[Math.cos(d*D2)*Math.cos(a*D2),Math.cos(d*D2)*Math.sin(a*D2),Math.sin(d*D2)];for(const [,ls] of D.lines)for(const l of ls)for(let i=0;i<l.length-1;i++){const a=e(l[i]),b=e(l[i+1]),m=(f,s)=>{const A=s?b:a,B=s?a:b;return A.map((v,k)=>v*(1-f)+B[k]*f)},g=Math.min(.3,.009/Math.hypot(...a.map((v,k)=>v-b[k])));q.push(...m(g,0),...m(g,1))}T_.line=T_.mk(new Float32Array(q),null,[[0,3,0]],3);T_.linen=q.length/3}
+ T_.black=(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);return t})();
+ FBO.pano=tex(PH?256:384,PH?128:192,{mip:1,rep:1});setLevel(window.__SHOT?6:lv)}
+function loadStop(k){if(STOP[k])return Promise.resolve(STOP[k]);return loading[k]=loading[k]||(async()=>{const s=D.stops[k],[h,c,l,x]=await Promise.all([img(k+'-h.png',{near:1,keep:1}),img(k+'-c.jpg'),s.lamps?img(k+'-l.jpg'):null,s.lamps?fetch(BASE+k+'-x.json'+V).then(r=>r.json()):null]);
+ const o={k,h,c,l,B:basisG(s.lat,s.lon),T:llG(s.lat,s.lon,s.z/1000),glow:new Float32Array(s.glow.map(v=>v*(k==='reykjavik'?.18:1))),s};{const t=gl.createTexture(),fb=gl.createFramebuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,6,gl.RGB10_A2,h.w,h.h);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.viewport(0,0,h.w,h.h);gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.disable(gl.SCISSOR_TEST);use(P.nrm,{uH:h.t,uK:KPOL});quad();gl.bindTexture(gl.TEXTURE_2D,t);gl.generateMipmap(gl.TEXTURE_2D);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteFramebuffer(fb);o.n=t}
+ if(x){o.lamp=T_.mk(new Float32Array(x.flat()),null,[[0,4,0]],4);o.lampn=x.length}
+ const px=h.px,W=h.w,H=h.h;o.at=(xm,ym)=>{const r=Math.hypot(xm,ym)/1000,a=(Math.atan2(xm,ym)/(2*Math.PI)+1)%1,sx=a*W-.5,sy=Math.log(r/.004+1)/KPOL*H-.5,i=Math.floor(sx),j=clamp(Math.floor(sy),0,H-2),f=sx-i,g=clamp(sy-j),q=(i,j)=>{const p=(j*W+((i+W)%W))*4;return px[p]*256+px[p+1]};const v=mix(mix(q(i,j),q(i+1,j),f),mix(q(i,j+1),q(i+1,j+1),f),g);return Math.tan(v/65535*Math.PI-Math.PI/2)*r*1000};   // height below the eye, m
+ // keep only the last few places in memory
+ const old=Object.keys(STOP).filter(q=>q!=='thingvellir'&&q!==stop?.k);if(old.length>(PH?1:2)){const q=old[0],z=STOP[q];for(const t of [z.h.t,z.c.t,z.l&&z.l.t,z.n])if(t)gl.deleteTexture(t);delete STOP[q];delete loading[q]}
+ return STOP[k]=o})().catch(e=>{loading[k]=null;throw e})}
+/* ---------- the night, minute by minute ---------- */
+const at=(a,t)=>{const x=clamp((t-D.t0)/D.dt,0,a.length-1.001),i=Math.floor(x);return mix(a[i],a[i+1],x-i)},hash=n=>{const x=Math.sin(n*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const UVT=[18.66,20.02,20.35,21.73];
+function director(t,ta,c){const A=at(D.A,t),S=at(D.S,t),N=at(D.N,t),u={uA:.34+1.15*A,uSt:clamp(.12+S*1.05,0,1.15),uN:N+16,uRay:clamp(.55+.5*S+.2*A),uDiff:.030+.075*A,uPatch:sm(25.3,27.2,t)*(1-sm(30.3,31.3,t))*(.16+.30*A),uOmega:sm(24.4,26.4,t),uUvOn:sm(18.1,18.6,t)*(1-sm(21.8,22.4,t))*.9,uDnbOn:sm(27.72,28.02,t)*(1-sm(28.2,28.6,t))};
+ const w=[0,0,0,0];let i=UVT.findIndex(x=>x>t);if(i<0)w[3]=1;else if(i===0)w[0]=1;else{const f=sm(0,1,(t-UVT[i-1])/(UVT[i]-UVT[i-1]));w[i-1]=1-f;w[i]=f}u.uUw=w;
+ // whirls: they come and go along the brightest curtain, stronger when the needle was jumping
+ const V=[],mx=(c[0]-LRV[0])*MN[1]-(c[1]-LRV[1])*MN[0];for(let j=0;j<10;j++){const life=26+34*hash(j*3.1),q=ta/life+hash(j*7.7)*9,n=Math.floor(q),f=q-n,s=n*13+j*101,big=j<3;const env=Math.sin(Math.PI*f)**2;V.push(mx+(hash(s+1)-.5)*(big?900:420)+ta*.0,u.uN+(hash(s+2)-.45)*(big?130:80),(big?55+75*hash(s+3):9+22*hash(s+3)),(hash(s+4)<.5?-1:1)*env*(big?1.1+1.6*S:1.4+3.4*S)*(.35+.9*clamp(A*1.4+S*.5)))}
+ u.uV=new Float32Array(V);return u}
+/* ---------- sun, moon, stars ---------- */
+function heavens(t){const g=(D.gst0+(t-18)*15.0410686*D2),c=Math.cos(g),s=Math.sin(g),eqG=v=>toG([v[0]*c+v[1]*s,-v[0]*s+v[1]*c,v[2]]),x=clamp((t-18)*2,0,28.999),i=Math.floor(x),f=x-i,dir=n=>{const a=D.eph[n][i],b=D.eph[n][i+1],ra=mix(a[0],b[0],f)*D2,de=mix(a[1],b[1],f)*D2;return v3.norm(eqG([Math.cos(de)*Math.cos(ra),Math.cos(de)*Math.sin(ra),Math.sin(de)]))};
+ return{eq:new Float32Array([...eqG([1,0,0]),...eqG([0,1,0]),...eqG([0,0,1])]),dir}}
+/* ---------- camera ---------- */
+const cam={O:[0,0,900],F:[0,0,-1],U:[0,1,0],fov:55,space:1,local:[0,0,0]};
+const headG=(B,az,el)=>v3.mul(B,[Math.sin(az)*Math.cos(el),Math.cos(az)*Math.cos(el),Math.sin(el)]);
+function matrices(asp){const f=v3.norm(cam.F),r=v3.norm(v3.cross(f,cam.U)),u=v3.cross(r,f),M=new Float32Array([...r,...u,-f[0],-f[1],-f[2]]),tv=Math.tan(cam.fov*D2/2),tan=[tv*asp,tv],n=cam.space?Math.max(.5,cam.alt*.02):.0009,fa=cam.space?9000:420,V=[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,0,0,0,1],p=[1/tan[0],0,0,0,0,1/tan[1],0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0],m=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=p[k*4+j]*V[i*4+k];m[i*4+j]=s}return{M,VP:m,tan}}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night the Sky Moved: Iceland, March 1, 2017</title>
+<meta name="description" content="Stand in the snow outside Reykjavík on March 1, 2017, and watch the northern lights the way the instruments saw them: real ground, real snow, real stars, and the radio song two NASA probes recorded that same night.">
+<link rel="canonical" href="https://brooksgroves.com/northern-lights/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brooks Groves">
+<meta property="og:title" content="The Night the Sky Moved: Iceland, March 1, 2017">
+<meta property="og:description" content="Stand in the snow outside Reykjavík on March 1, 2017, and watch the northern lights the way the instruments saw them: real ground, real snow, real stars, and the radio song two NASA probes recorded that same night.">
+<meta property="og:url" content="https://brooksgroves.com/northern-lights/">
+<meta property="og:image" content="https://brooksgroves.com/northern-lights/og-1.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Two people hand in hand in the snow, looking up at green and pink northern lights, with town lights glowing orange behind a hill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://brooksgroves.com/northern-lights/og-1.jpg">
+<meta name="theme-color" content="#050a10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: the sky is the page. Controls sit low and quiet in night ink, with one accent taken from the lights themselves. Single dark theme. */
+:root{color-scheme:dark;--ink:#07101a;--glass:#07101ac4;--shell:#f1f6f4;--soft:#c3d0d2;--green:#86f7b4;--line:#ffffff2b;--display:"Fraunces","Palatino Linotype",Georgia,serif;--body:"Figtree","Avenir Next",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#050a10;color:var(--shell);font:17px/1.45 var(--body);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#gl:active{cursor:grabbing}#gl:focus-visible{outline-offset:-4px}
+#shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(0deg,#03070cc0 0,#03070c00 30%)}
+#intro{position:fixed;inset:0;display:grid;align-content:end;padding:clamp(20px,5vw,72px);padding-bottom:clamp(28px,8vh,88px);background:linear-gradient(0deg,#03070ce8 0,#03070c70 38%,#03070c00 64%)}
+#intro h1{font:400 clamp(46px,7.4vw,108px)/.94 var(--display);letter-spacing:-.025em;margin:0 0 16px;max-width:11em;text-wrap:balance}
+#intro #ear{font-size:15px;margin:14px 0 0}#intro p{max-width:33em;margin:0 0 24px;color:var(--soft);font-size:19px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{background:var(--glass);border:1px solid var(--line);border-radius:999px;min-height:48px;padding:8px 24px;font-weight:500}.btn:hover{border-color:var(--shell)}.btn.go{background:var(--green);border-color:var(--green);color:#062013;font-weight:600}.btn:disabled{opacity:.65;cursor:wait}
+#cap{position:fixed;left:clamp(16px,4vw,56px);bottom:112px;max-width:min(540px,calc(100vw - 32px));pointer-events:none;opacity:0;transition:opacity .8s}#cap.on{opacity:1}body[data-mode=free] #cap{bottom:200px}
+#cap h2{font:400 clamp(32px,4.2vw,60px)/1 var(--display);letter-spacing:-.01em;margin:0 0 8px;text-shadow:0 2px 24px #000a,0 0 4px #0008}#cap p{margin:0;font-size:18px;text-shadow:0 1px 10px #000,0 0 3px #000c}
+#cap::before{content:"";position:absolute;z-index:-1;inset:-60px -110px -70px -90px;background:radial-gradient(ellipse 50% 50% at 42% 54%,#04101c96 0,#04101c70 40%,#04101c2e 70%,#04101c00 100%)}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}#labels>*{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;visibility:hidden;text-shadow:0 0 4px #000,0 1px 8px #000;will-change:transform;transition:opacity .3s}
+#labels button{pointer-events:auto;background:none;border:0;padding:0 6px var(--h,24px);font-weight:500;font-size:15px;line-height:22px}#labels button span{display:inline-block;background:#07101ab3;border-radius:7px;padding:0 7px}#labels button:hover{color:var(--green)}#labels button::after{content:"";position:absolute;left:50%;bottom:2px;height:calc(var(--h,24px) - 4px);border-left:1.5px solid var(--shell);box-shadow:0 0 4px #000}.st{font-size:14px;color:#dbe7ff;padding-bottom:10px}
+#spec{position:fixed;right:clamp(12px,3vw,40px);top:78px;width:min(440px,42vw);margin:0;background:#07101ae0;border:1px solid var(--line);border-radius:12px;overflow:hidden}#spec div{position:relative}#spec img{display:block;width:100%;height:84px}#spec i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--shell);box-shadow:0 0 8px var(--green)}#spec figcaption{padding:7px 12px 9px;font-size:14px;color:var(--soft)}#spec b{color:var(--shell);font-weight:600;margin-right:4px}.pl{color:#ffe3b8}
+#home{position:fixed;left:clamp(12px,3vw,40px);top:18px;min-height:42px;display:flex;align-items:center;color:var(--shell);text-decoration:none;font-size:15px;font-weight:500;text-shadow:0 1px 8px #000,0 0 3px #000}#home:hover{color:var(--green)}
+#top{position:fixed;right:clamp(12px,3vw,40px);top:18px;display:flex;gap:8px}#modes{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:999px}
+.p{background:var(--glass);border:1px solid var(--line);border-radius:999px;min-height:42px;padding:4px 16px;font-size:15px;white-space:nowrap}.p:hover{border-color:var(--shell)}#modes .p{border:0;background:none}.p[aria-pressed=true],#modes .p[aria-pressed=true]{background:var(--shell);color:var(--ink)}
+#bar{position:fixed;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);bottom:22px;display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.rd{width:50px;height:50px;border-radius:50%;border:0;background:var(--shell);color:var(--ink);font-size:16px;flex:none}.rd:hover{background:var(--green)}.sm{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--glass)}
+#sk{position:relative;height:42px}#prog{position:absolute;left:0;right:0;top:19px;height:4px;border-radius:2px;background:#ffffff3d;overflow:hidden}#prog b{position:absolute;inset:0;background:var(--green);transform-origin:0 0;transform:scaleX(0)}#sk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}#sk:focus-within #prog{outline:3px solid var(--green);outline-offset:5px}
+#hclock{text-align:right;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}#h-c{font:400 28px/1 var(--display);display:block;min-width:4.6em}#h-d{font-size:14px;color:var(--soft)}
+#free{position:fixed;left:clamp(12px,3vw,40px);right:clamp(12px,3vw,40px);bottom:16px;max-width:980px;background:#07101ad9;border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px}
+#places,#look{display:flex;gap:6px;flex-wrap:wrap}#places{margin-bottom:8px}#free .p{min-height:38px;padding:3px 14px}
+#ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:10px}#nd{position:relative;height:46px}#needle{position:absolute;inset:0;width:100%;height:100%;opacity:.75}#hand{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--shell);box-shadow:0 0 8px var(--green);pointer-events:none}#nd input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}#nd:focus-within{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}#clock-o{font:400 26px/1 var(--display);font-variant-numeric:tabular-nums;min-width:4.6em;text-align:right}
+#fps{position:fixed;left:50%;top:14px;transform:translateX(-50%);margin:0;background:#000b;padding:4px 12px;border-radius:8px;font-size:14px}#err{position:fixed;left:50%;top:80px;transform:translateX(-50%);max-width:min(520px,calc(100vw - 32px));background:#3a1412f2;border:1px solid #ff9d8a;border-radius:12px;padding:12px 18px}
+dialog{border:0;border-radius:14px;background:#eef3f0;color:#12222b;max-width:720px;width:calc(100% - 28px);max-height:86vh;padding:26px 30px;overflow:auto;color-scheme:light}dialog::backdrop{background:#03070cb8}dialog a{color:#0b6b41}#satb{order:-2}#b-sp{order:-1}#spec b{display:block}dialog h2:focus{outline:none}dialog h2{font:400 32px/1.05 var(--display);margin:0 0 12px}dialog h3{font-weight:600;font-size:18px;margin:18px 0 4px}dialog p,dialog li{margin:0 0 9px}dialog ul{padding-left:20px;margin:0}dialog .btn{background:#12222b;color:#fff;margin-top:8px}
+@media (max-width:760px){#spec{top:76px;left:12px;right:12px;width:auto}#spec img{height:64px}#home{font-size:0;padding-right:20px}#home::before{content:"←";font-size:26px}#cap{bottom:104px}body[data-mode=free] #cap{bottom:226px}#cap p{font-size:16px}#bar{gap:8px}#h-c{font-size:22px;min-width:4.2em}#h-d{font-size:12px}#prev{display:none}#bar{grid-template-columns:auto auto minmax(0,1fr) auto}#top{gap:6px}.p{padding:4px 12px;font-size:14px}#places,#look{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#places button,#look button{flex:none}#free{padding-bottom:12px}#clock-o{font-size:21px;min-width:4.1em}#ck{gap:10px}#intro p{font-size:17px}}
+@media (max-height:480px){#cap{bottom:80px;max-width:60vw}body[data-mode=free] #cap{display:none}#cap h2{font-size:26px}#cap p{font-size:15px}#places{display:none}}
+</style>
+</head>
+<body data-mode="intro">
+<canvas id="gl" tabindex="0" role="application" aria-label="Night sky over Iceland with northern lights" aria-describedby="keys"></canvas>
+<p id="keys" class="sr">Drag or use the arrow keys to look around. Plus and minus zoom. Space pauses.</p>
+<div id="shade"></div>
+<section id="intro" aria-labelledby="ttl">
+  <h1 id="ttl">The night the sky moved</h1>
+  <p>Iceland, March 1, 2017. The two of us stood in the snow and looked up. This is that sky, rebuilt from what satellites and a magnetic needle wrote down that night.</p>
+  <div class="row"><button type="button" class="btn go" id="start" disabled>Loading the night…</button><button type="button" class="btn" id="start2" disabled>Just look around</button></div>
+  <p id="ear">Comes with sound. Headphones are lovely for this one.</p>
+</section>
+<div id="labels"></div>
+<div id="cap" aria-live="polite"><h2 id="c-t"></h2><p id="c-p"></p></div>
+<figure id="spec" hidden><div><img alt="" width="960" height="150"><i></i></div><figcaption></figcaption></figure>
+<a id="home" href="https://brooksgroves.com/">← Brooks Groves</a>
+<div id="top"><div id="modes" role="group" aria-label="View" hidden><button type="button" class="p" id="m-r" aria-pressed="false">Relive it</button><button type="button" class="p" id="m-f" aria-pressed="false">Look around</button></div><button type="button" class="p" id="b-snd" aria-pressed="false">Sound</button><button type="button" class="p" id="b-about">About</button></div>
+<div id="bar" hidden><button type="button" class="sm" id="prev" aria-label="Previous scene">◂</button><button type="button" class="rd" id="play" aria-label="Pause">❚❚</button><button type="button" class="sm" id="next" aria-label="Next scene">▸</button><div id="sk"><div id="prog"><b></b></div><label class="sr" for="seek">Position in the night</label><input type="range" id="seek" min="0" max="1000" value="0"></div><div id="hclock"><span id="h-c">7:00 pm</span><span id="h-d">March 1, 2017</span></div></div>
+<div id="free" hidden>
+  <div id="places" role="group" aria-label="Where to stand"></div>
+  <div id="ck"><button type="button" class="rd" id="fplay" aria-label="Pause the clock">❚❚</button><div id="nd"><canvas id="needle" aria-hidden="true"></canvas><span id="hand"></span><label class="sr" for="clock">Time of night. The green shape is how hard the magnetic needle outside Reykjavík was swinging.</label><input type="range" id="clock" step="0.01"></div><output id="clock-o" for="clock">7:00 pm</output></div>
+  <div id="look" role="group" aria-label="How to look"><button type="button" class="p" id="b-eye" aria-pressed="false">Dark-adapted eyes</button><button type="button" class="p" id="b-nm" aria-pressed="false">Name the stars</button><button type="button" class="p" id="b-us" aria-pressed="true">The two of us</button><button type="button" class="p" id="b-sp" aria-pressed="false">Sounds from space</button><button type="button" class="p" id="satb" aria-pressed="false" hidden>Satellite photo, 4:06 am</button><button type="button" class="p" id="b-gy" aria-pressed="false" hidden>Move with my phone</button></div>
+</div>
+<p id="fps" hidden></p>
+<p id="err" role="alert" hidden></p>
+<dialog id="about" aria-labelledby="ab-t">
+<h2 id="ab-t" tabindex="-1" autofocus>What’s real here, and what’s a best guess</h2>
+<p>Two of us were in Iceland on March 1, 2017, and the sky put on a show. Almost ten years later, a screen saver brought it back. So we went looking for everything that was measured that night and stood it back up.</p>
+<h3>Measured that night</h3>
+<ul>
+<li><b>How strong the lights were, minute by minute.</b> The magnetic observatory at Leirvogur, just outside Reykjavík, wrote down how hard the needle swung every ten seconds. The green shape behind the clock is that record, and it drives the brightness and speed of everything you see. The biggest swing came around midnight.</li>
+<li><b>Where they were in the evening.</b> Ultraviolet cameras on U.S. weather satellites scanned them at 6:39, 8:01, 8:20 and 9:43 pm.</li>
+<li><b>A photograph from space.</b> The Suomi NPP satellite crossed right over Reykjavík at 4:06 am and took a picture by the light of the aurora itself. Tap <i>From above</i>, then <i>Satellite photo</i>.</li>
+<li><b>The weather.</b> Reykjavík airport logged clear skies nearly all night, 27 down to 21&nbsp;°F, with a light east wind.</li>
+<li><b>The snow and the ground.</b> Shapes come from ArcticDEM, about 2 meters sharp near where you stand. Snow, rock and dark water are colored from Landsat 8 and Sentinel-2 pictures taken within a few days.</li>
+<li><b>The stars.</b> 9,900 of them, plus the Moon, Venus, Mars and Jupiter, each where it stood at that minute.</li>
+</ul>
+<h3>The sound</h3>
+<ul>
+<li><b>The chirps are real.</b> That night two NASA spacecraft, the Van Allen Probes, were flying through the storm with radio antennas out. We pulled six of their recordings, from 8:10 pm to 2:58 am. The waves they caught are in the same range as human hearing, so they play at their true speed and pitch, with the background hiss cleaned up. You couldn’t have heard them on the ground without a radio. Tap <i>Sounds from space</i>.</li>
+<li><b>The crackles are made here.</b> For a very long time people have said the lights crackle. A Finnish researcher, Unto K. Laine, has recorded faint pops and crackles that come from about 250 feet up on cold, still nights with magnetic storms. We didn’t find a recording from this night, so ours are a re-creation, timed to the jumps of the needle. The wind and the low chord are made here too.</li>
+</ul>
+<h3>A best guess</h3>
+<ul>
+<li>We found no all-night recording of the sky itself. So the exact folds and rays are a simulation that follows the measurements. Between the satellite passes, their place overhead is worked out from the needle.</li>
+<li>The colors sit at the heights where they really form: pink along the bottom edge at about 60 miles, green just above, blue and violet up the rays, and red more than 120 miles up. How bright each one gets is our choice, close to what a camera shows. <i>Dark-adapted eyes</i> turns it down to something nearer what people see.</li>
+<li>The two people are stand-ins, not portraits. We think we watched from out by the prison at Hólmsheiði, on the edge of Reykjavík. The other six places are stops we made on March 1, 2 and 3. The night you see is always March 1.</li>
+</ul>
+<h3>Somebody else was looking up too</h3>
+<p>That same night the crew of the boat <i>Eldey</i>, out of Reykjavík, wrote that the sky was “on green fire with pinks in between.” It’s in <a href="https://elding.is/northen-lights-diary/wednesday-1-march-2017" target="_blank" rel="noopener">their diary</a>.</p>
+<h3>Sources</h3>
+<p>Leirvogur Magnetic Observatory, University of Iceland. DMSP SSUSI, Johns Hopkins APL. Van Allen Probes EMFISIS, University of Iowa and NASA. Auroral sound research, Aalto University. NASA Worldview (Suomi NPP Day/Night Band, Terra, Aqua). ArcticDEM, Polar Geospatial Center. Copernicus DEM and Sentinel-2, ESA. Landsat 8, USGS and NASA. Kp index, GFZ Potsdam. © OpenStreetMap contributors. Star catalog from d3-celestial.</p>
+<button type="button" class="btn" id="ab-x">Back to the sky</button>
+</dialog>
+
+<script src="app.js?v=c6212f6e"></script>
+<!-- ANALYTICS:START --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6735f78105644b35a5b026c6e3c2b72a"}'></script><!-- ANALYTICS:END -->
+</body>
+</html>
