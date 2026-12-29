@@ -55,10 +55,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:var(--green)}:focus-vis
 dialog{border:0;border-radius:14px;background:#eef3f0;color:#12222b;max-width:720px;width:calc(100% - 28px);max-height:86vh;padding:26px 30px;overflow:auto;color-scheme:light}dialog::backdrop{background:#03070cb8}dialog a{color:#0b6b41}#satb{order:-2}#b-sp{order:-1}#spec b{display:block}dialog h2:focus{outline:none}dialog h2{font:400 32px/1.05 var(--display);margin:0 0 12px}dialog h3{font-weight:600;font-size:18px;margin:18px 0 4px}dialog p,dialog li{margin:0 0 9px}dialog ul{padding-left:20px;margin:0}dialog .btn{background:#12222b;color:#fff;margin-top:8px}
 @media (max-width:760px){#spec{top:76px;left:12px;right:12px;width:auto}#spec img{height:64px}#home{font-size:0;padding-right:20px}#home::before{content:"←";font-size:26px}#cap{bottom:104px}body[data-mode=free] #cap{bottom:226px}#cap p{font-size:16px}#bar{gap:8px}#h-c{font-size:22px;min-width:4.2em}#h-d{font-size:12px}#prev{display:none}#bar{grid-template-columns:auto auto minmax(0,1fr) auto}#top{gap:6px}.p{padding:4px 12px;font-size:14px}#places,#look{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#places button,#look button{flex:none}#free{padding-bottom:12px}#clock-o{font-size:21px;min-width:4.1em}#ck{gap:10px}#intro p{font-size:17px}}
 @media (max-height:480px){#cap{bottom:80px;max-width:60vw}body[data-mode=free] #cap{display:none}#cap h2{font-size:26px}#cap p{font-size:15px}#places{display:none}}
+/* the small © in the corner */
+.cr{position:fixed;right:clamp(12px,3vw,40px);bottom:3px;z-index:1;font-size:10px;line-height:1.2;color:#fff;opacity:.62;text-shadow:0 0 3px #000b;pointer-events:none;user-select:none;-webkit-user-select:none}
 </style>
 </head>
 <body data-mode="intro">
 <canvas id="gl" tabindex="0" role="application" aria-label="Night sky over Iceland with northern lights" aria-describedby="keys"></canvas>
+<span class="cr" aria-hidden="true">© Brooks Groves</span>
 <p id="keys" class="sr">Drag or use the arrow keys to look around. Plus and minus zoom. Space pauses.</p>
 <div id="shade"></div>
 <section id="intro" aria-labelledby="ttl">
@@ -108,6 +111,7 @@ dialog{border:0;border-radius:14px;background:#eef3f0;color:#12222b;max-width:72
 <p>That same night the crew of the boat <i>Eldey</i>, out of Reykjavík, wrote that the sky was “on green fire with pinks in between.” It’s in <a href="https://elding.is/northen-lights-diary/wednesday-1-march-2017" target="_blank" rel="noopener">their diary</a>.</p>
 <h3>Sources</h3>
 <p>Leirvogur Magnetic Observatory, University of Iceland. DMSP SSUSI, Johns Hopkins APL. Van Allen Probes EMFISIS, University of Iowa and NASA. Auroral sound research, Aalto University. NASA Worldview (Suomi NPP Day/Night Band, Terra, Aqua). ArcticDEM, Polar Geospatial Center. Copernicus DEM and Sentinel-2, ESA. Landsat 8, USGS and NASA. Kp index, GFZ Potsdam. © OpenStreetMap contributors. Star catalog from d3-celestial.</p>
+<p>© 2026 Brooks Groves · <a href="https://brooksgroves.com/about.html#using-my-maps">Using my maps</a></p>
 <button type="button" class="btn" id="ab-x">Back to the sky</button>
 </dialog>
 
